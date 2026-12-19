@@ -8,14 +8,14 @@
       "url": "https://github.com/JamePeng/llama-cpp-python",
       "fork": true,
       "branch": "main",
-      "count": 1149,
+      "count": 1194,
       "latest": {
-        "sha": "36176c3b785df95e2054d7661fb278bcac3524a5",
-        "date": "2026-12-06T14:47:27Z",
-        "title": "docs: update README build and API guidance",
-        "url": "https://github.com/JamePeng/llama-cpp-python/commit/36176c3b785df95e2054d7661fb278bcac3524a5"
+        "sha": "ec3220a6f60e26db4e5f9deed183b3a683f3565f",
+        "date": "2026-12-19T00:23:55Z",
+        "title": "Bump version to 0.4.11",
+        "url": "https://github.com/JamePeng/llama-cpp-python/commit/ec3220a6f60e26db4e5f9deed183b3a683f3565f"
       },
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-19"
     },
     {
       "name": "JamePeng/llama.cpp",
@@ -342,13 +342,27 @@
   ],
   "releaseHistory": {
     "source": "https://github.com/JamePeng/llama-cpp-python/blob/main/CHANGELOG.md",
-    "checkedAt": "2026-12-07",
+    "checkedAt": "2026-12-19",
     "start": {
       "date": "2025-03-13",
       "version": "0.3.8",
       "url": "https://github.com/JamePeng/llama-cpp-python/commit/37ae87336856ccca6184422e9889b48f3abc73b9"
     },
     "releases": [
+      {
+        "version": "0.4.11",
+        "title": "Muse Glimmer 1.5 图像与视频支持、Qwen4 推测解码修复",
+        "changes": [
+          "MTMD 支持用 Muse Glimmer 1.5 处理图片和视频，原生图像解码改用 Wuffs。Windows 下改为每次向 FFmpeg 写入 16 MiB，修复了单次写入 4 GiB 及以上视频时的失败。",
+          "修复 Qwen4-35B-A3B 的 MTP 缓冲区越界问题。每行 NextN 隐藏状态包含 8,192 个浮点数，过去按输出宽度只分配了 2,048 个。DFlash2 现在按草稿模型的配置读取注意力输入或层输入。",
+          "Llama.create_decision() 新增对 NVIDIA Nemotron 3.5 Decision 8B 的支持，可处理文本和 JSON 问题。调用方可用 n_spans_max() 查询单个微批次的池化区间上限，超限请求会在推理前报错。",
+          "新增 PTQ1_0 三值量化支持，修正量化参数结构的内存布局。补充滑动窗口注意力层数、序列状态兼容性、主机可用内存和 MoE 缓存占用查询。",
+          "Python 绑定已覆盖 ggml-alloc.h 和 ggml-backend.h 中的全部 139 个公开函数。RPC 协议升至 12.0.0，仍使用 v11 的服务端需要同步升级。"
+        ],
+        "releaseUrl": "https://github.com/JamePeng/llama-cpp-python/releases/tag/v0.4.11-Metal-macos-20261219",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L8",
+        "compare": "https://github.com/JamePeng/llama-cpp-python/compare/c5a76e9b180e520384b25ffda1740a043b91cee8...8cc15ac30dfb0d199337f7db4c0bfb9bcf55ff30"
+      },
       {
         "version": "0.4.10-Milestone",
         "title": "Qwen4 多模态对话与 SystemOne 决策模型",
@@ -360,7 +374,7 @@
           "同步 llama.cpp 1.1.1 和 GGML 1.2.0，适配 RPC 协议 11.0.0。修复显式 seed=0 的处理，并在反序列化模型时恢复 embeddings 和 n_keep 设置。"
         ],
         "releaseUrl": "https://github.com/JamePeng/llama-cpp-python/releases/tag/v0.4.10-cu132-win-20261205",
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L10",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L145",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/eee0c2e7c3de0a450190236ddf83b37bfca11d38...03d19990fc556f95a08c9315c61488ee66aac99a"
       },
       {
@@ -372,7 +386,7 @@
           "扩展批次支持逐项设置决策组与顺序。非因果解码会在推理前检查微批次上限，循环模型也会校验回滚所需容量，并限制自动预留的快照数。",
           "补齐 FP8 E4M3 和 NVFP4 权重的稠密及专家矩阵乘法绑定，开放 Flash Attention 的 sink 和索引偏置设置，并在 RPC 握手错误中显示客户端协议版本 10.0.2。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L87",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L222",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/ef94af52be6d1d9ab22a5905eec1aec9d411de30...bcda7a8d01d81ba2b091ad37d4d00753075757e6",
         "releaseUrl": "https://github.com/JamePeng/llama-cpp-python/releases/tag/v0.4.9-cu132-win-20261201"
       },
@@ -386,7 +400,7 @@
           "支持自定义视频解码器，统一多模态处理器的模型绑定与媒体收集，完善初始化失败清理、回调生命周期及重试。",
           "适配 DFlash2、LiliCorr 与 DSpark 路由，修正动态温度、Adaptive-P、Mirostat 和采样历史窗口，补充 JSON Schema 边界校验、测试与迁移文档。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L163",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L298",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/c7c7055661f87c21602d81b386747c2321f6cca5...73926526d943728d33c9c932d112af956f8327b5",
         "releaseUrl": "https://github.com/JamePeng/llama-cpp-python/releases/tag/v0.4.8-cu132-win-20261122"
       },
@@ -401,7 +415,7 @@
           "完善 JSON Schema 数值交集、整数范围与递归限制，修正内置语法，并更新 ABI、状态传递、分片加载等回归测试和文档。"
         ],
         "releaseUrl": "https://github.com/JamePeng/llama-cpp-python/releases/tag/v0.4.7-cu132-win-20261113",
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L299",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L434",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/ec56af26d9c224e10983ef8b5f40ee34e941ec11...709e56c1a31bf50492dd639cb6ba344533efe04f"
       },
       {
@@ -415,7 +429,7 @@
           "新增 Windows / Linux CUDA 13.2 wheel 构建，覆盖 Python 3.10–3.14，改进 macOS arm64 Metal 构建和后端验证。"
         ],
         "releaseUrl": "https://github.com/JamePeng/llama-cpp-python/releases/tag/v0.4.6-cu132-win-20261106",
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L353",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L488",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/3fc39b2ebcfbee10a6f64754b333eae2fe1ccc82...486afe5216ea3a4164d6a1d1de8d3675f9a5c93c"
       },
       {
@@ -428,7 +442,7 @@
           "修正模型抑制 token、语法掩码和强制采样的配合，开放 LlamaModel.suppress_tokens()。"
         ],
         "releaseUrl": "https://github.com/JamePeng/llama-cpp-python/releases/tag/v0.4.5-cu131-win-20261025",
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L458"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L593"
       },
       {
         "version": "0.4.4",
@@ -439,7 +453,7 @@
           "改善关闭检查点时的混合模型前缀复用与状态恢复，统一 RAM、磁盘和 Trie 的匹配规则。",
           "补充缓存与回滚基准、回归测试和使用文档，将 Python 3.9 CI 固定到 Ubuntu 24.04。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L562",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L697",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/ce261d12b5810fb4c6e695efc85d5e8cf23f0630...b7cc3e17cec3385cdfd8789697985b8c8f4eccfa"
       },
       {
@@ -450,7 +464,7 @@
           "支持 MTMD 图像对话结合 MTP，扩展 LlamaBatchExt 与独立 hidden state 输入。",
           "复用原生库打包多版本 Python wheel，完善 CUDA 版本传递、测试和文档。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L661",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L796",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/8fe0a5f5514cdbd3fff1c60b3ff21fb0eb7b5059...6c22029fe41885e1875823b96d5b2076e152c7ba"
       },
       {
@@ -461,7 +475,7 @@
           "扩展 batch、ggml 缓冲区接口，修正状态返回类型及量化、训练参数 ABI。",
           "为 CUDA、Metal wheel 启用 RPC，补充跨平台后端加载测试与部署指南。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L777",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L912",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/6332d8d4fcd3d4ae0c92974161348d3e8eb1e2c0...6126add06f9c57678a6ce5951c4676d36dc52758"
       },
       {
@@ -471,7 +485,7 @@
           "扩展视觉、视频输入及媒体标记的模板兼容，统一加载模型自带的聊天模板。",
           "补齐 Jinja 模板辅助函数，修正解码位置结构体 ABI，扩展 ggml 后端绑定。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L866",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1001",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/5c83af7dcfed4ffdd6bda791835d92698c90a398...3e99f13c8c3cc236bafbedf3448ec2ef0d7df797"
       },
       {
@@ -482,7 +496,7 @@
           "扩展语法根规则、延迟触发与 JSON Schema 转换，改进语法构造。",
           "整理状态快照、混合模型检查点、原生取消与资源回收，统一测试和 Wiki。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L928",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1063",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/34c1bfbce3ad485d31e67039fa9200e6ab49882e...15f95d1d268b8d48e88676af6ef7bfceb5f8e3ab"
       },
       {
@@ -492,7 +506,7 @@
           "加入 DFlash、DFlash2、DSpark 文本推测解码及对比示例。",
           "开放 MTMD 视频选项，修复缓存计量、回滚和中断恢复。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1066",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1201",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/75622979b0e3fa8590586971bc594c00eec33b76...1966df596f0033592a2ae168fd444abbf293dba8"
       },
       {
@@ -502,7 +516,7 @@
           "引入文本场景的有状态 MTP，支持内置与外部 MTP 模型。",
           "完善检查点、验证批次、回滚与基准测试参数。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1293",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1428",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/4854c7d305650b6bc9cf2dc805931a5bf2e40dd0...85913abc4f4b9191b28bc6bc482ae9369e0ba624"
       },
       {
@@ -512,7 +526,7 @@
           "补齐 Pocket TTS 和音频 helper 绑定，加入多输出后端采样接口。",
           "重置时完整清理模型状态，修正自定义采样器的后端 hook 行为。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1426",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1561",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/81190b03f6d177988112dad5fc919491a77705d1...9acda8b4b35482d9b2dac9e191bbb9880ddf094e"
       },
       {
@@ -522,7 +536,7 @@
           "开放目标层、token embedding 与 NextN embedding 接口，更新音频生成和 chunk 序列化绑定。",
           "处理 Windows 下 OpenMP 与 ggml 库冲突。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1456",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1591",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/d9d27a7bdf1c27d50c1490ad6acd825f31804902...3397ecb3d64a4f7ba21f0877baa34f6f6a852386"
       },
       {
@@ -532,7 +546,7 @@
           "重整内置 embedding，完善流式批处理、序列容量检查与使用示例。",
           "扩展模型加载配置，增加跨平台 ABI 检查工具并修复可选符号解析。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1494",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1629",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/ebf6099b81cf67cfb5eec569466367c9fa04e9d4...aafc6fb74ebfba6a044510f80b5e9ad277109c12"
       },
       {
@@ -541,7 +555,7 @@
         "changes": [
           "在加载 ggml-base 前预加载随包分发的 OpenMP 运行时，改善 Windows DLL 加载可靠性。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1646"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1781"
       },
       {
         "version": "0.3.43",
@@ -550,7 +564,7 @@
           "增加可选 llama-ext API、兼容符号别名与绑定参数校验。",
           "缓存通用 MTMD 模板解析，跟进 Gemma 4 模板并保留子类聊天格式。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1658",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1793",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/e522cecb93907c67ffe2e339b7009c93d3fb0f59...a64128351a1d04c6dd644e3908070f7ea2002f20"
       },
       {
@@ -560,7 +574,7 @@
           "修正 Windows DLL 搜索和 ggml 加载顺序，完善错误诊断。",
           "支持 token 与 embedding 混合 batch，在 MTMD 分词及原生解码前校验输入。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1732",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1867",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/169d5e1a43fb6ff4e5b6f5d0f26f1ec8acbd97b8...3da4c603612c3344031b32ffbeb1da1c84bb205a"
       },
       {
@@ -570,7 +584,7 @@
           "拆分多模态模块，接入通用聊天模板处理器，扩展图像、音频和视频输入。",
           "改善 n-gram draft 选择与反馈，补充 Windows LLVM OpenMP 发现逻辑。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1827",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L1962",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/12861b918f67b62f78f28c5cabb7223f766e1097...b9b58594023ab673c2dda6723f8909d85d65a2e5"
       },
       {
@@ -580,7 +594,7 @@
           "加入 reasoning budget 控制，完善 Gemma 4 与 Jinja 模板兼容。",
           "扩展 NGramMap k/k4v 模式，减少原生采样中的冗余 logits 拷贝。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L1960",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2095",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/a778c57d73ec7d4f43e2518a513e7d4cf68a0df8...db8292d336ae1e708623792426481c414754353e"
       },
       {
@@ -590,7 +604,7 @@
           "引入动态 GGML 后端加载与 wheel 分发，支持设备端混合模型检查点。",
           "加入 Qwen3-ASR、MiniCPM-V 4.6 处理器与细粒度日志。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2262",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2397",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/ef27f333f367fdc53dc1a729ad8bb6c3c9362514...e87041e4ee6a89798abe9f36315f60f3fb06c5cb"
       },
       {
@@ -600,7 +614,7 @@
           "改善 CJK 输出的 detokenize 缓冲区分配，同步 JSON Schema 到 GBNF 转换器。",
           "过滤冗余 CUDA Graph 调试日志，补充语法 Wiki。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2378",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2513",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/fe38cbfac424973ccd9cfaa199a64a02502af4d1...fe8657adf71856967320bfb932461d65ecf77b19"
       },
       {
@@ -610,7 +624,7 @@
           "加入细粒度 MoE CPU 卸载、基于哈希的 N-gram 推测解码与线程安全中止。",
           "扩展 ggml 后端绑定，建立并补充 LLM Wiki 文档。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2402",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2537",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/b97cb637cd6124fc47f569721b1716014bd856a8...374c0d00aab924f03c18a2a53ab65c2fa20ce66c"
       },
       {
@@ -620,7 +634,7 @@
           "完善 Gemma 4 全模态和工具调用，跟进 Qwen3.6，加入 Step3-VL 支持。",
           "更新 OpenAI API 类型与 CUDA、Metal 构建工作流。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2478",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2613",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/e1ade17c6330e3cc46a2b08f9b48b1540521b231...7820677e65827b6f3356f651da9be8d510ba10e5"
       },
       {
@@ -630,7 +644,7 @@
           "加入 Gemma 4、LFM2.5-VL 处理器，完善多模态和工具调用。",
           "迁移到 ggml 日志回调，扩展 ggml-base 绑定并对齐 OpenAI 接口类型。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2533",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2668",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/a184583e908cc138fd15794986b3581521fb9b0c...232092e32b3563159a86aacb168da06c4937192b"
       },
       {
@@ -640,7 +654,7 @@
           "支持动态 LoRA 路由、Control Vector 和 assistant prefill。",
           "修正适配器参数签名，移除旧的静态 LoRA 初始化逻辑。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2581",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2716",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/6bbc8d2306319c67c9f7d0d2d0576496f3587a3c...a8cec004466493db57d3cbc043cdc897b2b37f9b"
       },
       {
@@ -650,7 +664,7 @@
           "修复图像处理卡住、logits 漂移及工具调用问题，支持音频与交错媒体顺序。",
           "改善磁盘缓存 I/O、LRU 与 RAM 淘汰逻辑，将 Trie 设为默认缓存。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2637",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2772",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/e7e1d48065ba53846f290cfe563c8c839a062ebe...b0f00a96d3803863dd7d479f0cb1305f76f741b3"
       },
       {
@@ -660,7 +674,7 @@
           "减少关闭缓存时的切片和检查点开销，修复 KV 清理。",
           "让采样 seed 正确传入采样上下文。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2710"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2845"
       },
       {
         "version": "0.3.31",
@@ -669,7 +683,7 @@
           "重构媒体处理管线，引入实验性音频输入。",
           "以 N−1 检查点支持混合模型单 token 回滚，开放底层错误日志。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2743"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2878"
       },
       {
         "version": "0.3.30-Milestone",
@@ -678,7 +692,7 @@
           "重构多模态管线，支持并发 I/O 与混合状态管理。",
           "抽取 MTMDChatHandler 基类，整合 Qwen3.5 处理器并修复视觉检测条件。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2768",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2903",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/e4861df5fd44bb83ec2b9063ca3375759416aead...3f8f0f89a2b72ec2f9494fa5f14206591a5cde49"
       },
       {
@@ -688,7 +702,7 @@
           "将混合模型检查点接入 generate、eval，支持上下文移动与自适应检查点间隔。",
           "KV 耗尽时按需缩小 batch，强化架构检查和错误恢复。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2802"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2937"
       },
       {
         "version": "0.3.28",
@@ -697,7 +711,7 @@
           "引入 HybridCheckpointCache，为循环、混合和 SWA 模型管理状态回滚。",
           "增加状态大小、序列与资源释放检查，整理多轮对话 KV 前缀复用。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2855"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L2990"
       },
       {
         "version": "0.3.27",
@@ -706,7 +720,7 @@
           "修复多模态、采样器与模型重载中的原生资源泄漏，建立显式关闭路径。",
           "加入 PaddleOCR-VL 1.5 处理器，补充性能计时和共享库搜索。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2895",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3030",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/3d0fd1b75ee564361a4babf21f88855225ba1fe0...1f8341ee74a2fea15a1008487cbecaccf918c755"
       },
       {
@@ -716,7 +730,7 @@
           "减少采样数据与 scores 缓冲区分配，优化状态保存和显式内存清理。",
           "整理 CMake 安装布局，扩展 Linux、macOS 的共享库搜索路径。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2934",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3069",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/b03224b2dde3c8cbdd8bf529794e3a41ac7f5751...6b38182a17effd0cedbf8736bee2464dd6c7b4da"
       },
       {
@@ -726,7 +740,7 @@
           "让 Llama 接入新的采样链，拆分语法采样并修复采样历史对齐。",
           "改善采样和语法对象的资源管理，更新集成测试与 Metal 构建。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L2968",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3103",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/4ab182382b87bbbba4fb05ff184b557414740103...dc5f7e5564dd68af9d62f7d450cda45313f80b5d"
       },
       {
@@ -736,7 +750,7 @@
           "重构采样基础设施和参数，接入 llama.cpp sampler chain。",
           "支持带聊天模板的生成式 reranking，补充 Python 3.14 与 ROCm 指南。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3005",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3140",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/9b985b75105ea9f5e7f2f5e7988a1149f233af2f...acb7efa09293cffa5912242c372b715555e2a884"
       },
       {
@@ -746,7 +760,7 @@
           "加入 MiniCPM-V 4.5 多图处理，完善聊天模板异常处理与默认提示。",
           "支持 Python 3.14，定制 wheel 文件名以区分构建版本。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3036"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3171"
       },
       {
         "version": "0.3.22",
@@ -755,7 +769,7 @@
           "使用 NumPy 向量比较与快速失败检查优化最长 token 前缀匹配。",
           "增加 adaptive_p、infill 采样器和 Encoder-Decoder 初始化校验。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3062"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3197"
       },
       {
         "version": "0.3.21",
@@ -764,7 +778,7 @@
           "改用原生批量反分词并动态调整缓冲区，减少 Python 循环开销。",
           "加入 Granite-Docling 多模态处理器。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3083"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3218"
       },
       {
         "version": "0.3.20",
@@ -773,7 +787,7 @@
           "将 CUDA Docker 更新至 12.8.1 并改为源码安装。",
           "同步上下文参数，修正 embedding 拼写与 Llava 1.5 处理器。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3105"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3240"
       },
       {
         "version": "0.3.19",
@@ -782,7 +796,7 @@
           "抽取 LlamaEmbedding，加入 reranking 和流式批处理。",
           "修正并行批处理索引、eval 清理及缓存清空回退。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3112",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3247",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/2efaa346bc0aa0d6648938a0dcdf8d12240a8bed...aa653ea5c6a90505a7491e855cc16988293cedd5"
       },
       {
@@ -792,7 +806,7 @@
           "加入 GLM-4.6V、GLM-4.1V、LFM2-VL 处理器。",
           "扩展 CUDA 13 构建和 Windows 库路径，改善模型元数据读取与批量 token 处理。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3132",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3267",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/67421d546ddcaa07678ac7921a9f124e7e3de10e...d5131e2ff41e05f83fd847052b06938c7a551a6a"
       },
       {
@@ -802,7 +816,7 @@
           "加入 LlamaTrieCache，用前缀树替代缓存的线性查找。",
           "支持 Qwen3-VL、clip flash attention 与 Pillow 图像处理，扩展 CUDA wheel 构建矩阵。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3150",
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3285",
         "compare": "https://github.com/JamePeng/llama-cpp-python/compare/e5392b52036bd2770ece5269352f5600a8db5639...fbb0ed2f089c663a5eb75aadcad08f768041ed72"
       },
       {
@@ -811,7 +825,7 @@
         "changes": [
           "改善 Qwen2.5-VL 多图输入的处理，并同步底层 llama.cpp。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3165"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3300"
       },
       {
         "version": "0.3.15",
@@ -819,7 +833,7 @@
         "changes": [
           "为 Jinja2ChatFormatter 添加 strftime_now，适配 gpt-oss、Gemma 3 模板。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3170"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3305"
       },
       {
         "version": "0.3.14",
@@ -827,7 +841,7 @@
         "changes": [
           "更新 llama.cpp，持续跟进底层推理接口。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3175"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3310"
       },
       {
         "version": "0.3.13",
@@ -835,7 +849,7 @@
         "changes": [
           "同步 llama.cpp，并整合社区对 Qwen2.5-VL 聊天格式的修复。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3179"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3314"
       },
       {
         "version": "0.3.12",
@@ -843,7 +857,7 @@
         "changes": [
           "更新 llama.cpp 至新的主线修订。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3184"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3319"
       },
       {
         "version": "0.3.11",
@@ -851,7 +865,7 @@
         "changes": [
           "同步上游对 Llama.embed 中 KV cache 清理接口引用的修复。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3188"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3323"
       },
       {
         "version": "0.3.10",
@@ -859,7 +873,7 @@
         "changes": [
           "同步 llama.cpp 多模态能力与 Qwen2.5-VL 聊天处理器。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3192"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3327"
       },
       {
         "version": "0.3.9",
@@ -867,7 +881,7 @@
         "changes": [
           "同步底层版本，支持关闭 MTMD 构建或指定替代共享库路径。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3197"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3332"
       },
       {
         "version": "0.3.8",
@@ -875,7 +889,7 @@
         "changes": [
           "这一版本期间开始维护 Windows CUDA wheel 构建，并持续同步 llama.cpp。"
         ],
-        "url": "https://github.com/JamePeng/llama-cpp-python/blob/c5a76e9b180e520384b25ffda1740a043b91cee8/CHANGELOG.md?plain=1#L3202"
+        "url": "https://github.com/JamePeng/llama-cpp-python/blob/ec3220a6f60e26db4e5f9deed183b3a683f3565f/CHANGELOG.md?plain=1#L3337"
       }
     ],
     "sourceRevision": "ef94af52be6d1d9ab22a5905eec1aec9d411de30"
